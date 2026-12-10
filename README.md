@@ -1,18 +1,39 @@
+# StudyFlow - Student Study Planner
 
-# Student Study Planner
-
-A modern, responsive study-task dashboard for organizing assignments and study sessions. Built with React and Vite, Student Study Planner provides a clean dark interface for adding tasks, selecting subjects, tracking completion, and viewing progress at a glance.
-
+StudyFlow is a responsive React study-management application for planning academic work, organizing subjects, scheduling deadlines, and tracking learning progress. It includes a complete dark-mode dashboard and navigable modules for tasks, calendar, subjects, analytics, and settings.
 
 ## Features
 
-- Add new study tasks with a subject
-- Mark tasks as complete or incomplete
-- Delete tasks from the task list
-- View total tasks, completed tasks, and overall progress
-- Choose from common subjects, including C++, Data Structures, DBMS, and Operating Systems
-- Browse a responsive desktop and mobile layout
-- Uses an in-memory task state; changes reset when the page is refreshed
+### Dashboard
+- View task totals, completed and pending task counts, and overall progress
+- See tasks scheduled for the current day
+- Navigate quickly to the task module
+
+### My Tasks
+- Add tasks with a title, subject, and due date
+- Mark tasks as completed or pending
+- Delete tasks
+- Filter the task list by all, pending, or completed tasks
+
+### Calendar
+- Move between months
+- Select dates and view tasks scheduled for that date
+- Display task indicators on dates that contain tasks
+
+### Subjects
+- Add custom subjects
+- View task and completion totals for every subject
+- Delete subjects that are not currently used by any task
+
+### Analytics
+- Review total, completed, and pending task counts
+- Track overall task completion
+- View subject-wise progress using completion totals
+
+### Settings
+- View local browser-storage information for the workspace
+
+Tasks and subjects are persisted in browser `localStorage`, so the workspace remains available after refreshing or reopening the app in the same browser.
 
 ## Tech Stack
 
@@ -50,7 +71,7 @@ Start the development server:
 npm run dev
 ```
 
-Vite will print the local URL in the terminal, usually [http://localhost:5173](http://localhost:5173).
+Vite prints the local URL in the terminal, usually [http://localhost:5173](http://localhost:5173).
 
 ## Available Scripts
 
@@ -69,8 +90,6 @@ Vite will print the local URL in the terminal, usually [http://localhost:5173](h
 │   ├── favicon.svg
 │   └── icons.svg
 ├── src/
-│   ├── assets/
-│   │   └── hero.png
 │   ├── App.jsx
 │   ├── App.css
 │   ├── index.css
@@ -83,17 +102,26 @@ Vite will print the local URL in the terminal, usually [http://localhost:5173](h
 
 ## How It Works
 
-The dashboard currently stores its task data in React state inside [src/App.jsx](src/App.jsx). Adding, completing, and deleting tasks updates the interface immediately. Data persistence and a backend service can be added later with browser storage or an API.
+The application manages study data through React state in [src/App.jsx](src/App.jsx). Every task and subject change is synchronized with browser `localStorage` under the `studyflow_tasks` and `studyflow_subjects` keys.
+
+Navigation updates the active workspace view without routing to a separate URL. Module controls update the shared in-app state immediately, allowing dashboard totals, task lists, calendar markers, subject cards, and analytics to stay consistent.
+
+## Local Data
+
+- Tasks and subjects are stored only in the current browser profile
+- The data survives page refreshes and normal browser restarts
+- Clearing site data or using private browsing will remove or isolate the saved workspace
+- There is currently no server account, cloud sync, or cross-device synchronization
 
 ## Roadmap
 
-- Persist tasks in local storage or a database
-- Add task scheduling and due dates
-- Support editing existing tasks
-- Add filtering and search
-- Introduce full calendar and subject views
-- Add study analytics and goal tracking
-- Add authentication and per-user dashboards
+- Add task editing
+- Add search and advanced task filters
+- Add study goals and streak tracking
+- Add a mobile navigation menu
+- Add calendar date navigation shortcuts
+- Add authentication and a backend database
+- Add data export and import
 
 ## Contributing
 
@@ -114,4 +142,3 @@ Contributions are welcome.
 ## Author
 
 - **Agrim Johri**
-
